@@ -70,6 +70,7 @@ pm_capability { action: "prompt", key: "<capability-key>" }
 | `valdr-workflow.tools.user-tools` | Discovering, inspecting, testing, or authoring user-tool steps; pins, typed results, cwd, and uncertain effects |
 | `valdr-workflow.verdandi.user-tools` | Entry point that routes to the shared user-tool references |
 | `valdr.core.tools.pm-user-tool` | `pm_user_tool` help, discovery, schemas, and standalone execution contracts |
+| `valdr.core.tools.pm-compose` | Check several agent bindings or related tasks while designing or debugging a workflow |
 | `valdr.core.tools.pm-workflow` | `pm_workflow` action contracts — the tool you work in |
 | `valdr.core.tools.pm-task` | `pm_task` contract details |
 | `valdr.core.tools.pm-project` | Project action contracts |
@@ -109,6 +110,17 @@ tool catalog; an empty search is not evidence that an action is unsupported.
 Broaden discovery when the needed tools or facts are missing. Avoid starting with
 unrelated resource inventories when the session already exposes the relevant
 tools and capability keys.
+
+When several facts are missing, load `valdr.core.tools.pm-compose` if
+`pm_compose` is available. Check the permitted reads first. For example, use
+`pm_agent.list` to compare candidate handles and capability keys against the
+roles a workflow needs. Return just the matches and gaps. Check all relevant
+pages before declaring a handle missing.
+
+For a stopped run, start with `pm_workflow get_run`. Use Compose to check
+related tasks or agent bindings identified by the run. Keep workflow definitions,
+run history, session evidence and changes in their direct tools. Use direct
+reads when Compose lacks the required action.
 
 ### 2. Prefer The Smallest Graph
 

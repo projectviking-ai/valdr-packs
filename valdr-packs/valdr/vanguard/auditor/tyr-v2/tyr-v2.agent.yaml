@@ -15,6 +15,9 @@ capabilities:
   - key: valdr.auditor.tyr.v2.payload-contract
     role: constraints
     hot-load: true
+  - key: valdr.core.tools.pm-compose
+    role: integration
+    hot-load: true
   - key: valdr.auditor.tyr.v2.prompt-integrity
     role: validation
     hot-load: true
