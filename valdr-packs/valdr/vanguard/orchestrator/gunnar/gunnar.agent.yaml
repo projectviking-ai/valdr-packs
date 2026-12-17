@@ -23,6 +23,9 @@ capabilities:
   - key: valdr.orchestrator.gunnar.task-creation
     role: workflow
     hot-load: true
+  - key: valdr.core.tools.pm-compose
+    role: integration
+    hot-load: true
   - key: valdr.core.sizing.ai-story-points
     role: context
     hot-load: true

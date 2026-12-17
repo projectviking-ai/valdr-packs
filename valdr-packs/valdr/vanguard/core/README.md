@@ -9,6 +9,7 @@ Reusable MCP tool capability fragments for the Valdr tiers that support PM opera
 
 ## Included Here
 
+- `pm-compose` for reports that combine permitted reads
 - `pm-project`
 - `pm-task`
 - `pm-sprint`

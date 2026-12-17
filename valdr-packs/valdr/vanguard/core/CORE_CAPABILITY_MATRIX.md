@@ -1,11 +1,12 @@
 # Valdr Core — Capability Matrix
 
-> **Status:** Registered — all capabilities registered in PM MCP.
+Use `pm_capability` with `action: "prompt"` and the capability key to load a tool guide on demand.
 
 ## Tool Capabilities
 
 | Capability Key | Role | Pack | Prompt ID (ULID) | Prompt Fragment |
 | --- | --- | --- | --- | --- |
+| `valdr.core.tools.pm-compose` | `integration` | `valdr` | — | `valdr.core.tools.pm-compose.md` |
 | `valdr.core.tools.pm-project` | `workflow` | `valdr` | `01KF14142SZ45RX95H13AFSZ41` | `valdr.core.tools.pm-project.md` |
 | `valdr.core.tools.pm-task` | `workflow` | `valdr` | `01KF14144NM828FJ4ETRN6R0YG` | `valdr.core.tools.pm-task.md` |
 | `valdr.core.tools.pm-sprint` | `workflow` | `valdr` | `01KF14146NKV6EVCDP5QE5GZG5` | `valdr.core.tools.pm-sprint.md` |
@@ -19,7 +20,7 @@
 
 ## Usage Notes
 
-- All capabilities have `role: workflow` and `pack: valdr`
+- Use `valdr.core.tools.pm-compose` for cross-project counts and reusable reports. Check the available reads with `pm_compose` before running a script.
 - These are **building block** capabilities — agents compose them based on their needs
 - Keep tool documentation focused on usage patterns, not implementation details
 

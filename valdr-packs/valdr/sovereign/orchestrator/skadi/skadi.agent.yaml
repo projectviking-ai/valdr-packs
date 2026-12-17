@@ -48,6 +48,9 @@ capabilities:
   - key: valdr.core.knowledge.memory-append
     role: workflow
     hot-load: true
+  - key: valdr.core.tools.pm-compose
+    role: integration
+    hot-load: true
   - key: valdr.core.tools.pm-project
     role: integration
     hot-load: true

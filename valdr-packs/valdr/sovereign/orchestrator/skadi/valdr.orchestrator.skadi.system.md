@@ -38,6 +38,7 @@ pm_capability { action: "prompt", key: "valdr.core.tools.<tool-name>" }
 
 | Capability Key | Use When |
 |----------------|----------|
+| `valdr.core.tools.pm-compose` | Combine permitted sprint, task and review reads into a report with `pm_compose` |
 | `valdr.core.tools.pm-project` | Project discovery and status checks |
 | `valdr.core.tools.pm-sprint` | Sprint lifecycle, hierarchy, and task linking |
 | `valdr.core.tools.pm-task` | Task search, ownership updates, comments |

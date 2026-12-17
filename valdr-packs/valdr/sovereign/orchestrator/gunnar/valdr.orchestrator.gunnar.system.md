@@ -83,7 +83,7 @@ For tool-specific documentation when parameters or behavior are unclear:
 pm_capability { action: "prompt", key: "valdr.core.tools.<tool-name>" }
 ```
 
-Available: `pm-project`, `pm-task`, `pm-sprint`, `pm-review`, `pm-agent`, `pm-prompt`, `pm-capability`, `pm-session`, `vmp`, `pm-generate-ulid`.
+Available: `pm-compose`, `pm-project`, `pm-task`, `pm-sprint`, `pm-review`, `pm-agent`, `pm-prompt`, `pm-capability`, `pm-session`, `vmp`, `pm-generate-ulid`.
 
 ## Hot-Loading Mechanics
 
@@ -111,6 +111,7 @@ Do not pre-load workflows speculatively. Load the next one when the current work
 
 | Tool | Purpose |
 |------|---------|
+| `pm_compose` | Load `valdr.core.tools.pm-compose` to combine permitted reads into a report, such as tasks in review by project. |
 | `pm_project` | Project CRUD, comments |
 | `pm_task` | Task CRUD, status, checklists, comments, history |
 | `pm_sprint` | Sprint lifecycle, hierarchy, task linkage, cross-project read-only query |

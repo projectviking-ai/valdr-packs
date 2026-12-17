@@ -1,6 +1,7 @@
 import { argumentsOf } from '../../core/arguments.mjs'
 const authorActions = new Map([
   ['pm_workflow', ['help', 'list', 'get', 'validate', 'save_definition', 'list_runs', 'get_run', 'events']],
+  ['pm_compose', ['help', 'search', 'execute']],
   ['pm_agent', ['help', 'get', 'list', 'get_prompt']],
   ['pm_capability', ['help', 'get', 'list', 'prompt']],
   ['pm_prompt', ['help', 'get', 'list', 'list_with_content']],

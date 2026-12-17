@@ -17,6 +17,7 @@
 | `valdr-workflow.tools.github` | integration | yes | Approved pull-request publication |
 | `valdr-workflow.tools.user-tools` | integration | yes | Discovering, inspecting, testing, or authoring user-tool steps; pins, typed data, and uncertain effects |
 | `valdr.core.tools.pm-user-tool` | integration | yes | Gateway help, discovery, schemas, and standalone execution |
+| `valdr.core.tools.pm-compose` | integration | yes | Compare agents and their capabilities or check tasks linked to a run |
 | `valdr.core.tools.pm-workflow` | integration | yes | `pm_workflow` action contracts |
 | `valdr.core.tools.pm-task` | integration | yes | `pm_task` contract detail |
 | `valdr.core.tools.pm-session` | integration | yes | `pm_session` contract detail |

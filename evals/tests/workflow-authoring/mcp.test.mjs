@@ -73,6 +73,19 @@ test('real author proxy authenticates and forwards only allowed operations into 
   proxy=await createMcpSession({command:process.execPath,args:[fileURLToPath(new URL('../../core/proxy.mjs',import.meta.url))],
    env:{...process.env,VALDR_EVAL_PROXY_URL:broker.url,VALDR_EVAL_PROXY_TOKEN:broker.token}});
   assert.equal((await proxy.callTool('pm_task',{action:'create'})).isError,true);
+  for (const args of [
+   {action:'help'},
+   {action:'search',params:{kind:'actions'}},
+   {action:'execute',params:{source:'async () => (await valdr.call("pm_project", "list", {})).projects.length'}},
+  ]) {
+   const reply = await proxy.callTool('pm_compose',args);
+   assert.deepEqual(reply.structuredContent?.echo,args);
+  }
+  for (const args of [
+   {action:'save',params:{executionId:'example',name:'Report',description:'List projects'}},
+   {action:'execute',params:{action:'save'}},
+   {action:'unknown'},
+  ]) assert.equal((await proxy.callTool('pm_compose',args)).isError,true);
   assert.deepEqual((await proxy.callTool('pm_workflow',{action:'validate',label:'café'})).structuredContent.echo,{action:'validate',label:'café'});
  } finally {await proxy?.close();await broker.close();await authority.close()}
  assert.equal(authority.closed,true);

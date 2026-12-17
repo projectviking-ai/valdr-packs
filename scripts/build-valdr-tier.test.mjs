@@ -125,6 +125,41 @@ test("tier boundaries match the Raider, Vanguard, and Sovereign contract", () =>
   assert.equal(hasPrefix(sovereignEntries, `${archiveRoot}orchestrator/skadi/`), true);
 });
 
+test("Compose guidance is discoverable in both MCP tiers and absent from Raider", () => {
+  const archives = ensureBuiltArchives();
+  const key = "valdr.core.tools.pm-compose";
+  const binding = /- key:\s+valdr\.core\.tools\.pm-compose\s+role:\s+integration\s+hot-load:\s+true/;
+  const guide = `${archiveRoot}core/tools/${key}.md`;
+  assert.equal(listArchiveEntries(archives.raider).includes(guide), false);
+  for (const tier of ["vanguard", "sovereign"]) {
+    const content = readArchiveText(archives[tier], guide);
+    assert.ok(content.includes(`<capability id="${key}" pack="valdr" role="integration"`));
+    const save = content.match(/^mcp__valdr__pm_compose (\{.*"action":\s*"save".*\})$/m);
+    assert.ok(save, `${tier} Compose save example`);
+    assert.match(JSON.parse(save[1]).params.description, /\bvalue\.next\b.*\binput\.resume\b/);
+    const checkAgent = (dir, handle, prompt) => {
+      const base = `${archiveRoot}${dir}/${handle}`;
+      assert.match(readArchiveText(archives[tier], `${base}/${handle}.agent.yaml`), binding);
+      assert.ok(readArchiveText(archives[tier], `${base}/${prompt}.system.md`).includes(key), `${tier} ${handle}`);
+    };
+    checkAgent("orchestrator", "gunnar", "valdr.orchestrator.gunnar");
+    checkAgent("auditor", "tyr-v2", "valdr.auditor.tyr.v2");
+    if (tier === "sovereign") checkAgent("orchestrator", "skadi", "valdr.orchestrator.skadi");
+  }
+  const verdandi = path.join(repoRoot, "valdr-packs/valdr-workflow/orchestrator/verdandi");
+  assert.match(fs.readFileSync(path.join(verdandi, "verdandi.agent.yaml"), "utf8"), binding);
+  assert.ok(fs.readFileSync(path.join(verdandi, "valdr-workflow.verdandi.system.md"), "utf8").includes(key));
+});
+
+test("auditor and orchestrator skills declare Compose access", () => {
+  for (const skill of ["valdr-auditor", "valdr-orchestrator"]) {
+    const source = fs.readFileSync(path.join(repoRoot, "plugins/valdr/skills", skill, "SKILL.md"), "utf8");
+    const frontmatter = source.split(/^---\s*$/m)[1];
+    const tools = frontmatter?.match(/^allowed-tools:[ \t]*(.+)$/m)?.[1].split(/\s+/);
+    assert.ok(tools?.includes("mcp__valdr__pm_compose"), skill);
+  }
+});
+
 test("tier overrides preserve expected agent handles and session boundaries", () => {
   const archives = ensureBuiltArchives();
 

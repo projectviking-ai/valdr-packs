@@ -111,6 +111,20 @@ Use these fields differently:
 4. Record the declared capability inventory in your score payload (`capabilities.declared[]`)
 5. Reference specific capabilities in findings using `capabilityKey`, and include `capabilityResolvedHash` when a declared capability hash is available
 
+### Cross-check current capabilities when needed
+
+After reading the events, use `pm_compose` if a prompt integrity check needs
+several registry reads and the session offers the tool. Load
+`valdr.core.tools.pm-compose` on demand. Check which reads are permitted, then
+compare the scored agent's current bindings (`pm_agent.get`) with the roles of
+the relevant keys (`pm_capability.get`). Return only the keys and differences.
+If a read is unavailable, use permitted direct tools or report the gap.
+
+Current records cannot prove what the agent received during the run. Keep
+`capabilitiesDeclared[]` from `pm_audit action=context` as the declared inventory.
+Verify any suspected drift against session events or worktree evidence before
+scoring it. Always use `pm_audit` directly for context, events and score.
+
 ### Using the score template
 
 `scoreTemplate` is your starting point for `pm_audit action=score`.
